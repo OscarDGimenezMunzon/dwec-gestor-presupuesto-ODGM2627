@@ -4,24 +4,43 @@ function mostrarDatoEnId (idElemento, valor) {
     document.getElementById(idElemento).textContent = valor;
 }
 
-function mostrarGastoWeb (idElemento, gasto) {
+function mostrarGastoWeb(idElemento, gasto) {
     let listaEtiquetasHTML = "";
-    
-    for (let eti of gasto.etiquetas){
+
+    for (let eti of gasto.etiquetas) {
         listaEtiquetasHTML += `<span class="gasto-etiquetas-etiqueta">
         ${eti}
         </span>`;
     }
+
+    let divGasto = document.createElement("div");
+    divGasto.innerHTML = `<div class="gasto-descripcion">${gasto.descripcion}</div>
+<div class="gasto-fecha">${new Date(gasto.fecha).toLocaleDateString()}</div> 
+<div class="gasto-valor">${gasto.valor}</div> 
+<div class="gasto-etiquetas">
+${listaEtiquetasHTML}
+</div>`;
+
+//Botón editar:
+
+    //Crear un botón con texto Editar de tipo button (<button type="button">) con clase gasto-editar.
+    let botonEditar = document.createElement("button");
+    botonEditar.className = "gasto-editar";
+    botonEditar.textContent = "Editar";
     
-    document.getElementById(idElemento).innerHTML += `<div class="gasto">
-  <div class="gasto-descripcion">${gasto.descripcion}</div>
-  <div class="gasto-fecha">${new Date(gasto.fecha).toLocaleDateString()}</div> 
-  <div class="gasto-valor">${gasto.valor}</div> 
-  <div class="gasto-etiquetas">
-    ${listaEtiquetasHTML}
-  </div>
-  </br> 
-</div>`
+    //Crear un nuevo objeto a partir de la función constructora EditarHandle.
+    let objetoEditar = new EditarHandle();
+
+    //Establecer la propiedad gasto del objeto creado al objeto gasto (recuerda que el objeto gasto es un parámetro pasado a la función mostrarGastoWeb).
+    objetoEditar.gasto = gasto;
+
+    //Añadir el objeto recién creado como objeto manejador del evento click al botón Editar recién creado.
+     botonEditar.addEventListener("click", objetoEditar);
+
+    //Añadir el botón al DOM a continuación de las etiquetas
+    divGasto.appendChild(botonEditar);
+    document.getElementById(idElemento).appendChild(divGasto);
+
 }
 
 function mostrarGastosAgrupadosWeb(idElemento, agrup, periodo) {
@@ -121,6 +140,7 @@ un botón para editar cada gasto de la lista. Será una función constructora qu
 
 function EditarHandle() {
     this.handleEvent = function() {
+        console.log("CLICK EN EDITAR");
         let descripcion = prompt("Introduzca la descripción del gasto.", this.gasto.descripcion);
         let valor = Number(prompt("Introduzca el valor del gasto.", this.gasto.valor));
         let fecha = prompt("Introduzca la fecha del gasto (yyyy-mm-dd)", new Date(this.gasto.fecha).toLocaleDateString());
