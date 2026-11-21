@@ -39,8 +39,20 @@ ${listaEtiquetasHTML}
 
     //Añadir el botón al DOM a continuación de las etiquetas
     divGasto.appendChild(botonEditar);
-    document.getElementById(idElemento).appendChild(divGasto);
+    
+// Botón borrar
+    let botonBorrar = document.createElement("button");
+    botonBorrar.className = "gasto-borrar";
+    botonBorrar.textContent = "Borrar";
+    
+    let objetoBorrar = new BorrarHandle();
+    objetoBorrar.gasto = gasto;
 
+    botonBorrar.addEventListener("click", objetoBorrar);
+
+    divGasto.appendChild(botonBorrar);
+
+    document.getElementById(idElemento).appendChild(divGasto);
 }
 
 function mostrarGastosAgrupadosWeb(idElemento, agrup, periodo) {
