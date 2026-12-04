@@ -53,6 +53,15 @@ ${listaEtiquetasHTML}
     divGasto.appendChild(botonBorrar);
 
     document.getElementById(idElemento).appendChild(divGasto);
+
+//Eventos para los span de etiquetas (el borrado se producirá si el usuario 
+//hace clic encima de una etiqueta): 
+
+let objetoBorrarEtiqueta = new BorrarEtiquetasHandle();
+objetoBorrarEtiqueta.gasto = gasto;
+objetoBorrarEtiqueta.etiqueta = gasto.etiquetas;
+gasto.etiquetas.addEventListener("click", objetoBorrarEtiqueta);
+
 }
 
 function mostrarGastosAgrupadosWeb(idElemento, agrup, periodo) {
